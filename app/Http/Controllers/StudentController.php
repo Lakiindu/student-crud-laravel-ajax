@@ -26,4 +26,15 @@ class StudentController extends Controller
             'student' => $student
         ]);
     }
+
+
+public function fetchStudents()
+    {
+        $students = Student::all();  //Get all students from database
+
+        return response()->json([
+            'students' => $students
+        ]);
+    }
+
 }

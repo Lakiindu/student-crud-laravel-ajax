@@ -54,7 +54,6 @@
 
 </div>
 
-<!-- AJAX CODE ADDED HERE -->
 <script>
 
 $.ajaxSetup({
@@ -63,6 +62,33 @@ $.ajaxSetup({
     }
 });
 
+
+function fetchStudents()
+{
+    $.ajax({
+        url: "/fetch-students",
+        type: "GET",
+
+        success: function(response)
+        {
+            $('#studentTable').html('');
+
+            $.each(response.students, function(key, student){   //loops through ALL students.
+
+                $('#studentTable').append(`  
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.email}</td>
+                        <td>${student.phone}</td>
+                    </tr>
+                `);
+
+            });
+        }
+    });
+}
+ 
+// Save Student (your existing code)
 $('#saveStudent').click(function () {
 
     let name = $('#name').val();
@@ -72,7 +98,6 @@ $('#saveStudent').click(function () {
     $.ajax({
 
         url: "/students",
-
         type: "POST",
 
         data: {
@@ -85,25 +110,20 @@ $('#saveStudent').click(function () {
 
             alert(response.message);
 
-            let student = response.student;
-
-            $('#studentTable').append(`
-                <tr>
-                    <td>${student.name}</td>
-                    <td>${student.email}</td>
-                    <td>${student.phone}</td>
-                </tr>
-            `);
+            // refresh table using fetch function
+            fetchStudents();
 
             $('#name').val('');
             $('#email').val('');
             $('#phone').val('');
-
         }
 
     });
 
 });
+
+// IMPORTANT: load students when page opens
+fetchStudents();
 
 </script>
 
