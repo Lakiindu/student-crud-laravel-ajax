@@ -3,8 +3,8 @@
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function () {  // route for the home page
+    return view('welcome');  
 });
 
 Route::get('/students', [StudentController::class, 'index']);

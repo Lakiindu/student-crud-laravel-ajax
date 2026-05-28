@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Migrations\Migration; //laravel migrations
+use Illuminate\Database\Schema\Blueprint;  //define table columns
+use Illuminate\Support\Facades\Schema;  //create and modify tables  
 
 return new class extends Migration
 {
@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
 {
+    // Create Student Table
     Schema::create('students', function (Blueprint $table) {
         $table->id();
         $table->string('name');
@@ -23,8 +24,8 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down(): void
+    public function down(): void   //rollback migration
     {
-        Schema::dropIfExists('students');
+        Schema::dropIfExists('students');  //drop students if exists
     }
 };

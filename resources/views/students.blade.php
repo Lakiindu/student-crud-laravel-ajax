@@ -62,7 +62,7 @@ $.ajaxSetup({
     }
 });
 
-
+//Fetch students from database
 function fetchStudents()
 {
     $.ajax({
@@ -71,10 +71,11 @@ function fetchStudents()
 
         success: function(response)
         {
-            $('#studentTable').html('');
+            $('#studentTable').html('');  //clear table before add new data
 
             $.each(response.students, function(key, student){   //loops through ALL students.
 
+                //Add Rows to table
                 $('#studentTable').append(`  
                     <tr>
                         <td>${student.name}</td>
@@ -91,10 +92,12 @@ function fetchStudents()
 // Save Student (your existing code)
 $('#saveStudent').click(function () {
 
+    // Get values from input fields
     let name = $('#name').val();
     let email = $('#email').val();
     let phone = $('#phone').val();
 
+    //AJAX request to save student data
     $.ajax({
 
         url: "/students",
@@ -108,6 +111,7 @@ $('#saveStudent').click(function () {
 
         success: function (response) {
 
+            //show success message
             alert(response.message);
 
             // refresh table using fetch function
