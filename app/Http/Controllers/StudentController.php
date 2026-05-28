@@ -82,7 +82,17 @@ class StudentController extends Controller  // controller for handling student r
     ]);
 }
 
+// Method to delete student data
+public function delete($id)
+{
+    $student = Student::find($id);
 
+    $student->delete();
 
+    return response()->json([
+        'status' => 200,
+        'message' => 'Student Deleted Successfully'
+    ]);
+}
 
 }

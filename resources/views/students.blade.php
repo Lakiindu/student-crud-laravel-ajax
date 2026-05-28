@@ -84,10 +84,16 @@ function fetchStudents()
         <td>${student.phone}</td>
 
         <td>
-            <button value="${student.id}" class="btn btn-success btn-sm editBtn">
-                Edit
-            </button>
-        </td>
+
+    <button value="${student.id}" class="btn btn-success btn-sm editBtn">
+        Edit
+    </button>
+
+    <button value="${student.id}" class="btn btn-danger btn-sm deleteBtn">
+        Delete
+    </button>
+
+</td>
     </tr>
 `);
 
@@ -183,6 +189,32 @@ $(document).on('click', '.updateStudent', function () {
             $('#editStudentModal').modal('hide');
         }
     });
+
+});
+
+// Delete Student
+$(document).on('click', '.deleteBtn', function () {
+
+    let student_id = $(this).val();
+
+    if(confirm("Are you sure you want to delete this student?"))
+    {
+        $.ajax({
+            url: "/delete-student/" + student_id,
+            type: "DELETE",
+
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+
+            success: function(response)
+            {
+                alert(response.message);
+
+                fetchStudents();
+            }
+        });
+    }
 
 });
 
