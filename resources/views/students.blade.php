@@ -43,6 +43,7 @@
                 <th>Name</th>
                 <th>Email</th>
                 <th>Phone</th>
+                <th>Action</th>
             </tr>
         </thead>
 
@@ -76,13 +77,19 @@ function fetchStudents()
             $.each(response.students, function(key, student){   //loops through ALL students.
 
                 //Add Rows to table
-                $('#studentTable').append(`  
-                    <tr>
-                        <td>${student.name}</td>
-                        <td>${student.email}</td>
-                        <td>${student.phone}</td>
-                    </tr>
-                `);
+                $('#studentTable').append(`
+    <tr>
+        <td>${student.name}</td>
+        <td>${student.email}</td>
+        <td>${student.phone}</td>
+
+        <td>
+            <button value="${student.id}" class="btn btn-success btn-sm editBtn">
+                Edit
+            </button>
+        </td>
+    </tr>
+`);
 
             });
         }
@@ -129,7 +136,94 @@ $('#saveStudent').click(function () {
 // IMPORTANT: load students when page opens
 fetchStudents();
 
+// Edit Student
+$(document).on('click', '.editBtn', function () {
+
+    let student_id = $(this).val();
+
+    $.ajax({
+        url: "/edit-student/" + student_id,
+        type: "GET",
+
+        success: function(response)
+        {
+            $('#student_id').val(response.student.id);
+            $('#edit_name').val(response.student.name);
+            $('#edit_email').val(response.student.email);
+            $('#edit_phone').val(response.student.phone);
+
+            $('#editStudentModal').modal('show');
+        }
+    });
+
+});
+
+// Update Student
+$(document).on('click', '.updateStudent', function () {
+
+    let student_id = $('#student_id').val();
+
+    let data = {
+        name: $('#edit_name').val(),
+        email: $('#edit_email').val(),
+        phone: $('#edit_phone').val()
+    };
+
+    $.ajax({
+        url: "/update-student/" + student_id,
+        type: "PUT",
+        data: data,
+
+        success: function(response)
+        {
+            alert(response.message);
+
+            fetchStudents();
+
+            $('#editStudentModal').modal('hide');
+        }
+    });
+
+});
+
+
 </script>
+
+<!-- Edit Modal -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="modal fade" id="editStudentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Student</h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="student_id">
+
+                <input type="text" id="edit_name" class="form-control mb-2" placeholder="Name">
+
+                <input type="email" id="edit_email" class="form-control mb-2" placeholder="Email">
+
+                <input type="text" id="edit_phone" class="form-control mb-2" placeholder="Phone">
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary updateStudent">
+                    Update
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

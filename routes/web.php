@@ -8,5 +8,11 @@ Route::get('/', function () {  // route for the home page
 });
 
 Route::get('/students', [StudentController::class, 'index']);
+
 Route::post('/students', [StudentController::class, 'store']);
+
 Route::get('/fetch-students', [StudentController::class, 'fetchStudents']);
+
+Route::get('/edit-student/{id}', [StudentController::class, 'edit']);
+
+Route::put('/update-student/{id}', [StudentController::class, 'update']);
